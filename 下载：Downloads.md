@@ -1,25 +1,29 @@
 # Jmockdata-1.1    expect
 > 
-## jar
+## Jar
 > expect...
-## maven
+## Maven
 >  ```
    expect...
   ```
-## gradle
+## Gradle
 > ```
   expect...
  ```
 
 # Jmockdata-1.0    _2017/01/04_
 > 
-## jar
-> Jmockdata-1.0
-## maven
+## Jar
+> [Jmockdata-1.0](http://repo.maven.apache.org/maven2/com/github/jsonzou/jmockdata/1.0/jmockdata-1.0.jar)
+## Maven
 > ```
-  Jmockdata-1.0
+   <dependency>
+      <groupId>com.github.jsonzou</groupId>
+      <artifactId>jmockdata</artifactId>
+      <version>1.0</version>
+    </dependency>
   ```
-## gradle
+## Gradle
 > ```
-  Jmockdata-1.0
+   compile group: 'com.github.jsonzou', name: 'jmockdata', version: '1.0'
   ```
