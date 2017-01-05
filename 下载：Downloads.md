@@ -1,16 +1,3 @@
-# Jmockdata-1.1    expect
-> 
-## Jar
-> expect...
-## Maven
->  ```
-   expect...
-  ```
-## Gradle
-> ```
-  expect...
- ```
-
 # Jmockdata-1.0    _2017/01/04_
 > 
 ## Jar
