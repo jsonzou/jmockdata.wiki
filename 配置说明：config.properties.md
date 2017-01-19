@@ -1,9 +1,8 @@
 ```
 ## value[seed,seed,seed]
-seedCharacter= 1 2 3 4 5 6 7 8 9 a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N \
-  O P\
-   Q R S T U V W X Y Z
-seedString= 1 2 3 4 5 6 7 8 9 a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q \
+seedCharacter= 1 2 3 4 5 6 7 8 9 a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N 
+  O P Q R S T U V W X Y Z
+seedString= 1 2 3 4 5 6 7 8 9 a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q 
   R S T U V W X Y Z
 
 ## valueRange[min,max] / [fixed value]
@@ -16,7 +15,7 @@ rangeFloat=0.0,10.00
 rangeLong=0.0,10.00
 
 ## range-YMDhms[Y-min,Y-max,M-min,M-max,D-min,D-max,h-min,h-max,m-min,m-max,s-min,s-max]
-# default curency year
+# default current year
 rangeDateY=
 rangeDateM=0,12
 rangeDateD=0,30
