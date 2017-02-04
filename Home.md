@@ -2,8 +2,8 @@
 Jmockdta是一款实现模拟JAVA类型或对象的实例化并随机初始化对象的数据的工具框架。单元测试的利器。    
 The plug-in of Jmockdata what through random algorithm mock java data.  
 Jmockdata插件通过随机算法模拟Java数据.  
-  
-示例可以参考单元测试内容，具体介绍和用法可以参考如下：
+
+具体介绍和用法可以参考如下：
   
 0. 模拟数据入口方法 JMockData.mock(JmockDataWrapper)
 1. 被模拟数据必须继承JmockDataWrapper经过它的包装
