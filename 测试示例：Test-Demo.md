@@ -24,6 +24,212 @@ Please refer to the specific example：<https://github.com/jsonzou/jmockdata-dem
 	 * @since 2016/12/26
 	 */
 	public class JMockDataTest {
+
+    /**
+     * 测试模拟简单POJO - User
+     */
+    @Test
+    public void mockTest_mockSimpleType_mockPOJO() {
+          User user=JMockData.mockSimpleType(User.class);
+          print(user);
+    }
+
+    /**
+     * 测试模拟any
+     */
+    @Test
+    public void mockTest_mockSimpleType_mockAny() {
+        MockDemoBeanAnyData anyData=JMockData.mockSimpleType(MockDemoBeanAnyData.class);
+        print(anyData);
+    }
+    /**
+     * 测试模拟元数据类型
+     */
+    @Test
+    public void mockTest_mockSimpleType_mockMeta() {
+
+        System.out.println("BigIntegerData => " + JMockData.mockSimpleType(BigInteger.class));
+        System.out.println("BigIntegerArrayData => " + JSON.toJSONString(JMockData.mockSimpleType(BigInteger[].class), true));
+
+        System.out.println("BigDecimalData => " + JMockData.mockSimpleType(BigDecimal.class));
+        System.out.println("BigDecimalArrayData => " + JSON.toJSONString(JMockData.mockSimpleType(BigDecimal[].class), true));
+
+        System.out.println("StringData => " + JMockData.mockSimpleType(String.class));
+        System.out.println("StringArrayData => " + JSON.toJSONString(JMockData.mockSimpleType(String[].class), true));
+
+
+        System.out.println("DateData => " + JMockData.mockSimpleType(Date.class));
+        System.out.println("DateArrayData => " + JSON.toJSONString(JMockData.mockSimpleType(Date[].class), true));
+
+        System.out.println("IntegerData => " +JMockData.mockSimpleType(Integer.class));
+        System.out.println("IntegerBoxingArrayData => " + JSON.toJSONString(JMockData.mockSimpleType(Integer[].class), true));
+        System.out.println("IntegerUnboxingArrayData => " + JSON.toJSONString(JMockData.mockSimpleType(int[].class), true));
+
+        System.out.println("ByteData => " +  JMockData.mockSimpleType(Byte.class));
+        System.out.println("ByteBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Byte[].class), true));
+        System.out.println("ByteUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(byte[].class), true));
+
+        System.out.println("CharacterData => " +  JMockData.mockSimpleType(Character.class));
+        System.out.println("CharacterBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Character[].class), true));
+        System.out.println("CharacterUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(char[].class), true));
+
+        System.out.println("BooleanData => " + JMockData.mockSimpleType(Boolean.class));
+        System.out.println("BooleanBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Boolean[].class), true));
+        System.out.println("BooleanUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(boolean[].class), true));
+
+
+        System.out.println("LongData => " +  JMockData.mockSimpleType(Long.class));
+        System.out.println("LongBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Long[].class), true));
+        System.out.println("LongUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(long[].class), true));
+
+        System.out.println("FloatData => " + JMockData.mockSimpleType(Float.class));
+        System.out.println("FloatBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Float[].class), true));
+        System.out.println("FloatUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(float[].class), true));
+
+        System.out.println("ShortData => " + JMockData.mockSimpleType(Short.class));
+        System.out.println("ShortBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Short[].class), true));
+        System.out.println("ShortUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(short[].class), true));
+
+        System.out.println("DoubleData => " +  JMockData.mockSimpleType(Double.class));
+        System.out.println("DoubleBoxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(Double[].class), true));
+        System.out.println("DoubleUnboxingArrayData => " +  JSON.toJSONString(JMockData.mockSimpleType(double[].class), true));
+    }
+
+    /**
+     * 测试模拟
+     * List,Set,Map三种常见数据结构
+     */
+    @Test
+    public void mockTest_mockCollection() {
+        List<String> listStr=JMockData.mockCollection(new TypeReference<List<String>>(){});
+        List<User[]> listUser=JMockData.mockCollection(new TypeReference<List<User[]>>(){});
+        Set<String> setStr=JMockData.mockCollection(new TypeReference<Set<String>>(){});
+        Map<String,String> mapStr=JMockData.mockCollection(new TypeReference<Map<String,String>>(){});
+        Map<String,User> mapUser=JMockData.mockCollection(new TypeReference<Map<String,User>>(){});
+
+        print(listStr);
+        print(listUser);
+        print(setStr);
+        print(mapStr);
+        print(mapUser);
+
+    }
+
+
+
+    /**
+     * 测试一次模拟全部元数据类型JmockdataWrapperMetaDataAll
+     * 元数据类型包括40种
+     * 元数据类型不需提供Wrapper类，直接调用JMockData.mockMetaDataAll().getXxxData()即可获取元数据类型模拟数据
+     */
+    @Test
+    public void mockTest_mockMetaDataAll() {
+        JmockdataWrapperMetaDataAll metaDataMocker=JMockData.mockMetaDataAll();
+        System.out.println("BigIntegerData => " + metaDataMocker.getBigIntegerData());
+        System.out.println("BigIntegerArrayData => " + JSON.toJSONString(metaDataMocker.getBigIntegerArrayData(), true));
+
+        System.out.println("BigDecimalData => " + metaDataMocker.getBigDecimalData());
+        System.out.println("BigDecimalArrayData => " + JSON.toJSONString(metaDataMocker.getBigDecimalArrayData(), true));
+
+        System.out.println("StringData => " + metaDataMocker.getStringData());
+        System.out.println("StringArrayData => " + JSON.toJSONString(metaDataMocker.getStringArrayData(), true));
+
+
+        System.out.println("DateData => " + metaDataMocker.getDateData());
+        System.out.println("DateArrayData => " + JSON.toJSONString(metaDataMocker.getDateArrayData(), true));
+
+        System.out.println("IntegerData => " + metaDataMocker.getIntegerData());
+        System.out.println("IntegerBoxingArrayData => " + JSON.toJSONString(metaDataMocker.getIntegerBoxingArrayData(), true));
+        System.out.println("IntegerUnboxingArrayData => " + JSON.toJSONString(metaDataMocker.getIntegerUnboxingArrayData(), true));
+
+        System.out.println("ByteData => " +  metaDataMocker.getByteData());
+        System.out.println("ByteBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getByteBoxingArrayData(), true));
+        System.out.println("ByteUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getByteUnboxingArrayData(), true));
+
+        System.out.println("CharacterData => " +  metaDataMocker.getCharacterData());
+        System.out.println("CharacterBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getCharacterBoxingArrayData(), true));
+        System.out.println("CharacterUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getCharacterUnboxingArrayData(), true));
+
+        System.out.println("BooleanData => " +  metaDataMocker.getBooleanData());
+        System.out.println("BooleanBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getBooleanBoxingArrayData(), true));
+        System.out.println("BooleanUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getBooleanUnboxingArrayData(), true));
+
+
+        System.out.println("LongData => " +  metaDataMocker.getLongData());
+        System.out.println("LongBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getLongBoxingArrayData(), true));
+        System.out.println("LongUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getLongUnboxingArrayData(), true));
+
+        System.out.println("FloatData => " +  metaDataMocker.getFloatData());
+        System.out.println("FloatBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getFloatBoxingArrayData(), true));
+        System.out.println("FloatUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getFloatUnboxingArrayData(), true));
+
+        System.out.println("ShortData => " +  metaDataMocker.getShortData());
+        System.out.println("ShortBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getShortBoxingArrayData(), true));
+        System.out.println("ShortUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getShortUnboxingArrayData(), true));
+
+        System.out.println("DoubleData => " +  metaDataMocker.getDoubleData());
+        System.out.println("DoubleBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getDoubleBoxingArrayData(), true));
+        System.out.println("DoubleUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getDoubleUnboxingArrayData(), true));
+
+    }
+    /**
+     * 测试模拟单个元数据类型模拟JmockdataWrapperMetaDataSingle
+     * 元数据类型包括40种
+     * 元数据类型不需提供Wrapper类，直接调用JMockData.mockMetaDataSingle().getXxxData()即可获取元数据类型模拟数据
+     */
+    @Test
+    public void mockTest_mockMetaDataSingle() {
+        JmockdataWrapperMetaDataSingle metaDataMocker=JMockData.mockMetaDataSingle();
+        System.out.println("BigIntegerData => " + metaDataMocker.getBigIntegerData());
+        System.out.println("BigIntegerArrayData => " + JSON.toJSONString(metaDataMocker.getBigIntegerArrayData(), true));
+
+        System.out.println("BigDecimalData => " + metaDataMocker.getBigDecimalData());
+        System.out.println("BigDecimalArrayData => " + JSON.toJSONString(metaDataMocker.getBigDecimalArrayData(), true));
+        
+        System.out.println("StringData => " + metaDataMocker.getStringData());
+        System.out.println("StringArrayData => " + JSON.toJSONString(metaDataMocker.getStringArrayData(), true));
+        
+        
+
+        System.out.println("DateData => " + metaDataMocker.getDateData());
+        System.out.println("DateArrayData => " + JSON.toJSONString(metaDataMocker.getDateArrayData(), true));
+
+        System.out.println("IntegerData => " + metaDataMocker.getIntegerData());
+        System.out.println("IntegerBoxingArrayData => " + JSON.toJSONString(metaDataMocker.getIntegerBoxingArrayData(), true));
+        System.out.println("IntegerUnboxingArrayData => " + JSON.toJSONString(metaDataMocker.getIntegerUnboxingArrayData(), true));
+
+        System.out.println("ByteData => " +  metaDataMocker.getByteData());
+        System.out.println("ByteBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getByteBoxingArrayData(), true));
+        System.out.println("ByteUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getByteUnboxingArrayData(), true));
+
+        System.out.println("CharacterData => " +  metaDataMocker.getCharacterData());
+        System.out.println("CharacterBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getCharacterBoxingArrayData(), true));
+        System.out.println("CharacterUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getCharacterUnboxingArrayData(), true));
+
+        System.out.println("BooleanData => " +  metaDataMocker.getBooleanData());
+        System.out.println("BooleanBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getBooleanBoxingArrayData(), true));
+        System.out.println("BooleanUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getBooleanUnboxingArrayData(), true));
+
+
+        System.out.println("LongData => " +  metaDataMocker.getLongData());
+        System.out.println("LongBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getLongBoxingArrayData(), true));
+        System.out.println("LongUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getLongUnboxingArrayData(), true));
+
+        System.out.println("FloatData => " +  metaDataMocker.getFloatData());
+        System.out.println("FloatBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getFloatBoxingArrayData(), true));
+        System.out.println("FloatUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getFloatUnboxingArrayData(), true));
+
+        System.out.println("ShortData => " +  metaDataMocker.getShortData());
+        System.out.println("ShortBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getShortBoxingArrayData(), true));
+        System.out.println("ShortUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getShortUnboxingArrayData(), true));
+
+        System.out.println("DoubleData => " +  metaDataMocker.getDoubleData());
+        System.out.println("DoubleBoxingArrayData => " +  JSON.toJSONString(metaDataMocker.getDoubleBoxingArrayData(), true));
+        System.out.println("DoubleUnboxingArrayData => " +  JSON.toJSONString(metaDataMocker.getDoubleUnboxingArrayData(), true));
+
+
+
+    }
 	    /**
 	     * 测试模拟简单List<String>
 	     */
