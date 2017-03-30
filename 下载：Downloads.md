@@ -1,3 +1,21 @@
+# Jmockdata-2.2    _2017/03/30_
+> 
+## Jar
+> [Jmockdata-2.2](http://repo.maven.apache.org/maven2/com/github/jsonzou/jmockdata/2.2/jmockdata-2.2.jar)
+## Maven
+> ```
+>   <dependency>
+>      <groupId>com.github.jsonzou</groupId>
+>      <artifactId>jmockdata</artifactId>
+>      <version>2.2</version>
+>    </dependency>
+>```
+## Gradle
+> ```
+>   compile group: 'com.github.jsonzou', name: 'jmockdata', version: '2.2'
+>  ```
+
+
 # Jmockdata-2.1    _2017/03/28_
 > 
 ## Jar
