@@ -27,6 +27,8 @@ rangeDateS=0,60
 # range-boolean [false,true] / [fixed value]
 rangeBoolean=false,true
 
+# the decimal scale
+decimalScale=2
 
 ## arrSizeRange[arrSizeRange-min,arrSizeRange-max] / [fixed size]
 arrsizeBean=0,10
