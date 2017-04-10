@@ -22,12 +22,12 @@ Jmockdata插件通过随机算法模拟Java数据.
    Date.class,Date[].class  
    ```
      
-   通过对以上基本元数据类型的模拟实现，能够进一步实现BEAN，LIST,SET,ARRAY等结构的模拟。  
-4. 可以通过JmockDataContext 获取模拟过程的所有上下文信息，甚至可以打印整个模拟类型树  
-5. 可以通过JMockDataManager 注册模拟数据类型，重写模拟数据算法，注册模拟数据类拦截器等
-6. 可以通过实现MockData来实现一个模拟数据类型
-7. 可以通过实现JmockDataTemplate，或者继承JmockDataTemplateDefault来重写模拟数据算法
-8. 可以通过实现JmockDataInterceptor来实现一个拦截器
-9. 具体示例实践请参考<https://github.com/jsonzou/jmockdata-demo>
-10.jdk版本1.8
-11. 有问题或者对本框架有新的想法，请加QQ群交流：630287196
+   通过对以上基本元数据类型的模拟实现，能够进一步实现BEAN，LIST,SET,ARRAY等结构的模拟。   
+4. 可以通过JmockDataContext 获取模拟过程的所有上下文信息，甚至可以打印整个模拟类型树   
+5. 可以通过JMockDataManager 注册模拟数据类型，重写模拟数据算法，注册模拟数据类拦截器等  
+6. 可以通过实现MockData来实现一个模拟数据类型  
+7. 可以通过实现JmockDataTemplate，或者继承JmockDataTemplateDefault来重写模拟数据算法  
+8. 可以通过实现JmockDataInterceptor来实现一个拦截器  
+9. 具体示例实践请参考<https://github.com/jsonzou/jmockdata-demo>  
+10.JDK1.7+   
+11. 有问题或者对本框架有新的想法，请加QQ群交流：630287196  
