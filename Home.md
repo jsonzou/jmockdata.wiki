@@ -31,7 +31,7 @@ Jmockdata插件通过随机算法模拟Java数据.
 #### Jar
 > [Jmockdata-3.0.0](http://repo.maven.apache.org/maven2/com/github/jsonzou/jmockdata/3.0.0/jmockdata-3.0.0.jar)
 #### Maven
-> ```
+ ```
    <dependency>
       <groupId>com.github.jsonzou</groupId>
       <artifactId>jmockdata</artifactId>
@@ -39,13 +39,9 @@ Jmockdata插件通过随机算法模拟Java数据.
     </dependency>
   ```
 #### Gradle
-> ```
+ ```
    compile group: 'com.github.jsonzou', name: 'jmockdata', version: '3.0.0'
   ```
-
-
-___________
-
 
 ## Usage 
 
