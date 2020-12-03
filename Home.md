@@ -1,3 +1,5 @@
+## <img src="https://img.shields.io/github/stars/jsonzou/jmockdata.svg?style=flat-square&amp;label=Stars&amp;logo=github" alt="github star">
+
 # Jmockdata
 [![Build Status](https://www.travis-ci.org/jsonzou/jmockdata.svg?branch=master)](https://www.travis-ci.org/jsonzou/jmockdata)
 [![Coverage Status](https://coveralls.io/repos/github/jsonzou/jmockdata/badge.svg)](https://coveralls.io/github/jsonzou/jmockdata)
@@ -5,7 +7,7 @@
 [![License](http://img.shields.io/:license-apache-brightgreen.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
 
 
-Jmockdta是一款实现模拟JAVA类型或对象的实例化并随机初始化对象的数据的工具框架。单元测试的利器。
+Jmockdata是一款实现模拟JAVA类型或对象的实例化并随机初始化对象的数据的工具框架。
 
 ![mark](http://p1wz9nw0p.bkt.clouddn.com/blog/180118/0DaEC98Kib.png?imageslim)
 
@@ -16,32 +18,56 @@ Jmockdata插件通过随机算法模拟Java数据.
 
 ## Feature
 
-* 支持丰富多样的数据类型模拟，包括：Java基本类型、字符串、日期、数组、多维数组、集合[List|Set|Map]、Java对象等
+* 支持丰富多样的数据类型模拟，包括：Java基本类型、字符串、枚举、日期、数组、多维数组、集合[List|Set|Map]、枚举、Java对象等
+* 支持通过正则表达式反向模拟数据
 * 支持泛型
 * 支持继承
-* 支持循环依赖、自依赖
+* 支持循环依赖、自依赖(手动开启enabledCircle)
+* 支持忽略字段
 * 支持改变mockConfig来自定义模拟数据策略
-* 支持JDK1.7+，无任何第三方依赖
+* 支持自定义Mocker类
+* 支持添加BeanMocker拦截器类
+* 支持JDK1.8+
+
 
 ## Download
 
-
 > 
-### _Jmockdata-3.0.0_
+### _Jmockdata-4.3.0_
 #### Jar
-> [Jmockdata-3.0.0](http://repo.maven.apache.org/maven2/com/github/jsonzou/jmockdata/3.0.0/jmockdata-3.0.0.jar)
+> [Jmockdata-4.3.0](http://repo.maven.apache.org/maven2/com/github/jsonzou/jmockdata/4.3.0/jmockdata-4.3.0.jar)
 #### Maven
  ```
    <dependency>
       <groupId>com.github.jsonzou</groupId>
       <artifactId>jmockdata</artifactId>
-      <version>3.0.0</version>
+      <version>4.3.0</version>
     </dependency>
   ```
 #### Gradle
  ```
-   compile group: 'com.github.jsonzou', name: 'jmockdata', version: '3.0.0'
+   compile group: 'com.github.jsonzou', name: 'jmockdata', version: '4.3.0'
   ```
+#### 更多已发布版本下载
+ > [https://github.com/jsonzou/jmockdata/releases](https://github.com/jsonzou/jmockdata/releases)
+ 
+## History version
+- [1.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-1.0-RELEASE)
+- [2.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-2.0-RELEASE)
+- [2.1](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-2.1-RELEASE)
+- [2.2](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-2.2-RELEASE)
+- [2.3](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-2.3-RELEASE)
+- [2.4](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-2.4-RELEASE)
+- [3.0.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-3.0.0-RELEASE)
+- [3.0.1](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-3.0.1-RELEASE)
+- [3.1.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-3.1.0-RELEASE)
+- [4.0.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.0.0-RELEASE)
+- [4.0.1](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.0.1-RELEASE)
+- [4.1.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.1.0-RELEASE)
+- [4.1.1](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.1.1-RELEASE)
+- [4.1.2](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.1.2-RELEASE)
+- [4.2.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.2.0-RELEASE)
+- [4.3.0](https://github.com/jsonzou/jmockdata/releases/tag/jmockdata-4.3.0-RELEASE)
 
 ## Usage 
 
@@ -51,13 +77,10 @@ Jmockdata插件通过随机算法模拟Java数据.
 
 | 描述     | 类型                                       |
 | ------ | ---------------------------------------- |
-| 基础类型   | byte     boolean     char               short     int             long      float      double |
-| 包装类型包装 | Byte     Boolean     Character     Short     Integer     Long     Float     Double |
-| 基础类型数组 | byte[]   boolean[]  char[]            short[]   int[]           long[]   float[]   double[] |
-| 包装类型数组 | Byte[]   Boolean[]  Character[]   Short[]  Integer[]  Long[]   Float[]  Double[] |
-| 常用类型   | BigDecimal        BigInteger        Date        String |
-| 常用类型数组 | BigDecimal[]      BigInteger[]     Date[]      String[] |
-| 二维数组   | 以上所有基础类型的二维数组                            |
+| 基础类型   | ```byte```     ```boolean```     ```char```     ```short```     ```int```     ```long```     ```float```     ```double``` |
+| 包装类型包装 | ```Byte```     ```Boolean```     ```Character```     ```Short```     ```Integer```     ```Long```     ```Float```     ```Double``` |
+| 常用类型   | ```BigDecimal```        ```BigInteger```        ```Date```         ```LocalDateTime```        ```LocalDate```        ```LocalTime```        ```java.sql.Timestamp```       ```String```        ```Enum``` |
+| 多维数组   | 以上所有类型的多维数组  如：```int[]```      ```int[][]```  ```int[][][]```  .... etc. |
 
 ```java
 //基本类型模拟
@@ -74,7 +97,7 @@ String str = JMockData.mock(String.class);
 
 ### JAVA对象
 
-模拟bean，被模拟的数据必须是plain bean，底层采用了java自带的内省方法来获取字段和对应的setter方法。
+模拟bean，被模拟的数据最好是plain bean，通过反射给属性赋值。
 
 支持模拟继承而来的属性。
 
@@ -223,7 +246,7 @@ public class BasicBean {
 //调用模拟数据的方法模拟Java对象
 BasicBean basicBean = JMockData.mock(BasicBean.class);
 ```
-### 任意类型（LIST,SET,MAP）
+### 容器类型（LIST,SET,MAP）
 
 ```java
 @Test
@@ -245,23 +268,98 @@ public void testTypeRefrence() {
 }
 ```
 
-### 更改随机范围
+### 更改随机范围以及排除某些不模拟数据的字段
+#### 字段支持三种模式匹配，可快速配置：[\*FieldWord\*]、[\*FieldWord]、[FieldWord\*]
 ```java
 MockConfig mockConfig = new MockConfig()
-    .byteRange((byte) 0, Byte.MAX_VALUE)
-    .shortRange((short) 0, Short.MAX_VALUE)
-    .intRange(0, Integer.MAX_VALUE)
-    .floatRange(0.0f, Float.MAX_EXPONENT)
-    .doubleRange(0.0, Double.MAX_VALUE)
-    .longRange(0, Long.MAX_VALUE)
-    .dateRange("2010-01-01", "2020-12-30")
-    .sizeRange(5, 10)
-    .stringSeed("a", "b", "c")
-    .charSeed((char) 97, (char) 98);
-BasicBean basicBean = JMockData.mock(BasicBean.class, mockConfig);
+            // 全局配置
+            .globalConfig()
+            .setEnabledStatic(false);
+            .setEnabledPrivate(false);
+            .setEnabledPublic(false);
+            .setEnabledProtected(false);
+            .sizeRange(1,1)
+            .charSeed((char) 97, (char) 98)
+            .byteRange((byte) 0, Byte.MAX_VALUE)
+            .shortRange((short) 0, Short.MAX_VALUE)
+
+            // 某些字段（名等于integerNum的字段、包含float的字段、double开头的字段）配置
+            .subConfig("integerNum","*float*","double*")
+            .intRange(10, 11)
+            .floatRange(1.22f, 1.50f)
+            .doubleRange(1.50,1.99)
+
+            // 某个类的某些字段（long开头的字段、date结尾的字段、包含string的字段）配置。
+            .subConfig(BasicBean.class,"long*","*date","*string*")
+            .longRange(12, 13)
+            .dateRange("2018-11-20", "2018-11-30")
+            .stringSeed("SAVED", "REJECT", "APPROVED")
+            .sizeRange(1,1)
+
+            // 全局配置
+            .globalConfig()
+            // 排除所有包含list/set/map字符的字段。表达式不区分大小写。
+            .excludes("*List*","*Set*","*Map*")
+            // 排除所有Array开头/Boxing结尾的字段。表达式不区分大小写。
+            .excludes(BasicBean.class,"*Array","Boxing*");
+    BasicBean basicBean = JMockData.mock(BasicBean.class, mockConfig);
 ```
 
 ## 高级特性
+### 设置小数位数
+```java
+ public void testDecimalScaleMock() {
+    MockConfig mockConfig = new MockConfig()
+            .doubleRange(-1.1d,9999.99999d)
+            .floatRange(-1.11111f,9999.99999f)
+            .decimalScale(3) // 设置小数位数为3，默认是2
+            .globalConfig();
+    JMockData.mock(BigDecimal.class,mockConfig);
+  }
+ ```
+
+### 根据正则模拟数据
+#### 支持\w \W \d \D \s \S
+#### 支持\[0-9a-zA-Z\] \[abc123_\]
+#### 支持{n} {n,} {n,m}
+#### 支持 * + . ?
+#### 不支持其他，如() ^ $ | \n \t \cx \b \B \f 等等
+
+
+```java
+
+   /**
+    * 根据正则模拟数据
+    * 正则优先于其他规则
+    */
+   @Test
+   public void testRegexMock() {
+     MockConfig mockConfig = new MockConfig()
+                 // 随机段落字符串
+                 .stringRegex("I'am a nice man\\.And I'll just scribble the characters, like：[a-z]{2}-[0-9]{2}-[abc123]{2}-\\w{2}-\\d{2}@\\s{1}-\\S{1}\\.?-.")
+                 // 邮箱
+                 .subConfig(RegexTestDataBean.class,"userEmail")
+                 .stringRegex("[a-z0-9]{5,15}\\@\\w{3,5}\\.[a-z]{2,3}")
+                 // 用户名规则
+                 .subConfig(RegexTestDataBean.class,"userName")
+                 .stringRegex("[a-zA-Z_]{1}[a-z0-9_]{5,15}")
+                 // 年龄
+                 .subConfig(RegexTestDataBean.class,"userAge")
+                 .numberRegex("[1-9]{1}\\d?")
+                 // 用户现金
+                 .subConfig(RegexTestDataBean.class,"userMoney")
+                 .numberRegex("[1-9]{2}\\.\\d?")
+                 // 用户的得分
+                 .subConfig(RegexTestDataBean.class,"userScore")
+                 .numberRegex("[1-9]{1}\\d{1}")
+                 // 用户身价
+                 .subConfig(RegexTestDataBean.class,"userValue")
+                 .numberRegex("[1-9]{1}\\d{3,8}")
+                 .globalConfig();
+
+   }
+
+```
 
 ### 循环依赖
 
@@ -334,3 +432,26 @@ public void testGenericData() {
     assertNotNull(genericData);
   }
 ```
+
+### 自定义Mocker类注册
+
+```java
+MockConfig mockConfig = new MockConfig()
+            .registerMocker(Mocker mocker, Class<T>... clazzs)
+
+```
+
+### 定义BeanMocker拦截器
+##### 通过实现接口BeanMockerInterceptor实现模拟bean时拦截功能，改变模拟行为
+#### 拦截器返回值类型说明:
+- 返回InterceptType.UNMOCK 不模拟, 排除此字段的模拟
+- 返回InterceptType.MOCK 自动模拟
+- 其他返回值，作为field的值通过反射注入
+
+```java
+MockConfig mockConfig = new MockConfig()
+           .registerBeanMockerInterceptor(new BeanMockerInterceptor() {...}) // 全局拦截
+           .registerBeanMockerInterceptor(SimpleBean.class,new BeanMockerInterceptor<SimpleBean>() {...})// 类型拦截
+
+```
+
